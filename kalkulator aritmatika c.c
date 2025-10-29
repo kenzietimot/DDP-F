@@ -1,0 +1,72 @@
+#include <stdio.h>
+#include <stdlib.h> 
+
+double tambah(double a, double b) {
+    return a + b;
+}
+
+double kurang(double a, double b) {
+    return a - b;
+}
+
+double kali(double a, double b) {
+    return a * b;
+}
+
+double bagi(double a, double b) {
+    return a / b;
+}
+
+int main() {
+    double i, j, k;
+    int a, b;
+
+    do {
+        system("cls");  
+
+        printf("\nPilih operasi:\n");
+        printf("1. Penjumlahan (+)\n");
+        printf("2. Pengurangan (-)\n");
+        printf("3. Perkalian   (*)\n");
+        printf("4. Pembagian   (/)\n");
+        printf("Masukkan pilihan (1-4): ");
+        scanf("%d", &a);
+
+        printf("=== Program Aritmatika ===\n");
+        printf("Masukkan angka pertama : ");
+        scanf("%lf", &i);
+        printf("Masukkan angka kedua   : ");
+        scanf("%lf", &j);
+
+        switch(a) {
+            case 1:
+                k = tambah(i, j);
+                printf("Hasil penjumlahan: %.2lf\n", k);
+                break;
+            case 2:
+                k = kurang(i, j);
+                printf("Hasil pengurangan: %.2lf\n", k);
+                break;
+            case 3:
+                k = kali(i, j);
+                printf("Hasil perkalian: %.2lf\n", k);
+                break;
+            case 4:
+                if (j != 0) {
+                    k = bagi(i, j);
+                    printf("Hasil pembagian: %.2lf\n", k);
+                } else {
+                    printf("Error: tidak bisa membagi dengan nol!\n");
+                }
+                break;
+            default:
+                printf("Pilihan tidak valid.\n");
+        }
+        printf("\nApakah ingin menghitung lagi? (1 = Ya, 0 = Tidak): ");
+        scanf("%d", &b);
+
+    } while (b == 1);
+    printf("\nTerima kasih telah menggunakan program ini!\n");
+
+    return 0;
+}
